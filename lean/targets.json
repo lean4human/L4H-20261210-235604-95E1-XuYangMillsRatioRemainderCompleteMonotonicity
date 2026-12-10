@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235604-95E1-XuYangMillsRatioRemainderCompleteMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let the Gaussian Mills ratio be\n\n$$R(x)=e^{x^2/2}\\int_x^\\infty e^{-t^2/2}\\,dt,\\qquad x\\ge 0.$$\n\nFor $a,b\\in\\mathbb R$, set\n\n$$Y_{a,b}(x)=(x^2+a)R(x)^2+bxR(x).$$\n\nFor every positive integer $k$, define the coefficients of equation (3.7), with $\\Gamma$ denoting the Euler gamma function, by\n\n$$u_k(a,b)=(b+1)\\frac{2^k\\Gamma(k+1/2)}{\\Gamma(1/2)}+(k-a)(k-1)!\\sum_{j=0}^{k-1}\\frac{2^j\\Gamma(j+1/2)}{\\Gamma(1/2)j!}.$$\n\nFor a positive integer $n$ and $x>0$, define the finite asymptotic remainder with $b=a-2$ by\n\n$$D_n(x,a)=Y_{a,a-2}(x)-\\left(a-1+\\sum_{k=1}^n\\frac{(-1)^k u_k(a,a-2)}{x^{2k}}\\right).$$\n\nProve that for every integer $n\\ge 2$, the function\n\n$$f_n(x)=(-1)^n D_n(x,-1)$$\n\nis completely monotone on $(0,\\infty)$. That is, it is infinitely differentiable there and satisfies\n\n$$(-1)^m f_n^{(m)}(x)\\ge 0\\qquad( m\\in\\mathbb N_0,\\; x>0).$$",
+          "title": "Complete monotonicity of the Xu–Yang Mills ratio remainders",
+          "value": "The conjecture extends the complete monotonicity of three fixed asymptotic remainders of the Gaussian Mills ratio to all truncation orders from two onward. This controls the signs of every derivative throughout the positive half-line."
+        },
+        "zh": {
+          "statement": "设高斯米尔斯比为\n\n$$R(x)=e^{x^2/2}\\int_x^\\infty e^{-t^2/2}\\,dt,\\qquad x\\ge 0.$$\n\n对 $a,b\\in\\mathbb R$，定义\n\n$$Y_{a,b}(x)=(x^2+a)R(x)^2+bxR(x).$$\n\n对于每个正整数 $k$，按原文公式（3.7）定义下列系数，其中 $\\Gamma$ 为欧拉伽马函数：\n\n$$u_k(a,b)=(b+1)\\frac{2^k\\Gamma(k+1/2)}{\\Gamma(1/2)}+(k-a)(k-1)!\\sum_{j=0}^{k-1}\\frac{2^j\\Gamma(j+1/2)}{\\Gamma(1/2)j!}.$$\n\n对于正整数 $n$ 及 $x>0$，令 $b=a-2$，定义渐近展开的有限截断余项：\n\n$$D_n(x,a)=Y_{a,a-2}(x)-\\left(a-1+\\sum_{k=1}^n\\frac{(-1)^k u_k(a,a-2)}{x^{2k}}\\right).$$\n\n证明对每个整数 $n\\ge 2$，函数\n\n$$f_n(x)=(-1)^n D_n(x,-1)$$\n\n在 $(0,\\infty)$ 上完全单调，即在该区间上无限次可微，且满足\n\n$$(-1)^m f_n^{(m)}(x)\\ge 0\\qquad( m\\in\\mathbb N_0,\\; x>0).$$",
+          "title": "Xu–Yang 米尔斯比余项的完全单调性",
+          "value": "该猜想将高斯米尔斯比三个固定阶渐近余项的完全单调性推广到从二阶起的任意截断阶数，控制正半轴上所有阶导数的符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hui-Zuo Xu",
+          "Zhen-Hang Yang"
+        ],
+        "locator": "Hui-Zuo Xu and Zhen-Hang Yang, Higher order monotonicity involving the Mills ratio with applications, Journal of Inequalities and Applications, 2026:98. DOI 10.1186/s13660-026-03505-9. Conjecture 7.1, Section 7, p. 27. Mills ratio on p. 2, equation (1.8) on p. 3, equation (3.7) on p. 6, and Theorem 4.2 on p. 14.",
+        "path": "README.md",
+        "prior_credit": "Xu and Yang proposed Conjecture 7.1 and established truncation orders two, three and four in Theorem 4.2. The qualifying lower bound of two follows from their coefficient identities and Theorem 4.2. The pinned Trureturing proof treats every truncation order from two onward.",
+        "revision": "eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
+        "sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061"
+      },
+      "state": "preparing",
+      "target_digest": "e1eed3b69854ebaaeb453a90a176bda5437de8551243dcb2d56e818ca854bf5c"
+    }
+  }
 }
