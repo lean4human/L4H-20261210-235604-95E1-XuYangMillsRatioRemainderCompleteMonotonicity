@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the lower limit of integration the singleton has Lebesgue measure zero, and the source definition includes the argument zero.",
+      "clause": "gaussian-mills-ratio",
+      "conclusion": "The definition supplies the exact Gaussian tail ratio used in both terms of the quadratic expression.",
+      "definitions": "The Lean definition multiplies the Gaussian tail integral by the exponential of half the square of the argument.",
+      "dependencies": "The definition uses the real exponential, Lebesgue volume and the real open upper interval from Mathlib.",
+      "hypotheses": "The defining expression is defined on the source domain, and its later use in the remainder requires a strictly positive argument.",
+      "nonvacuity": "The Gaussian kernel is integrable on every upper tail with a finite real lower limit.",
+      "quantifiers": "The manuscript defines the ratio on nonnegative real arguments and the target uses it only on the positive half-line.",
+      "scope_and_credit": "Xu and Yang give this normalization on page two before their equation 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the remainder claim, and the auxiliary quadratic expression also has a defined value there.",
+      "clause": "quadratic-expression",
+      "conclusion": "The Lean function agrees with both summands in equation 1.8, including the placement of the parameter and the square.",
+      "definitions": "The square of the Mills ratio multiplies the sum of the squared argument and the first parameter. The other term contains a single Mills ratio.",
+      "dependencies": "This expression uses the Gaussian Mills ratio already matched to the source definition.",
+      "hypotheses": "The source uses this expression at positive arguments. Its Lean definition extends the expression to every real argument.",
+      "nonvacuity": "The formula is meaningful for all real parameter choices, including the pair used in the conjecture.",
+      "quantifiers": "The two parameters and the argument are real. The later specialization identifies the second parameter in terms of the first.",
+      "scope_and_credit": "Equation 1.8 is the defining part of Xu and Yang’s inequality. The surrounding inequality provides the motivation for the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner sum includes its index zero with factorial equal to one. A zero outer index is unused by the remainder.",
+      "clause": "gamma-coefficients",
+      "conclusion": "The coefficient agrees with equation 3.7 after renaming the outer and inner indices and taking the parameter differences over the reals.",
+      "definitions": "The first term has the real gamma ratio and the second uses the predecessor factorial and a finite sum of factorial-normalized gamma ratios.",
+      "dependencies": "The formalization uses the real Euler gamma function, natural factorial and the finite range convention in Mathlib.",
+      "hypotheses": "Every coefficient referenced by the finite remainder has index at least one, so the predecessor in the factorial agrees with ordinary subtraction.",
+      "nonvacuity": "For index one the sum is nonempty, and the common gamma factor at one half and each factorial denominator are nonzero.",
+      "quantifiers": "The coefficient uses a positive integer index and real parameters. The inner sum runs over the natural numbers below the coefficient index.",
+      "scope_and_credit": "Xu and Yang supply the coefficients on page six. Their explicit first two coefficients also justify the scope note about order one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the index is zero the formal sum is empty. For order one and the conjecture parameters the order-one coefficient vanishes.",
+      "clause": "finite-remainder",
+      "conclusion": "The sum includes both endpoints from one through the truncation index, and each summand divides by the argument to twice the coefficient index.",
+      "definitions": "The remainder subtracts the full bracket containing the constant and the alternating finite sum. It uses the same specialized parameters throughout.",
+      "dependencies": "The definition uses the matched quadratic expression, coefficient function and inclusive finite interval.",
+      "hypotheses": "The second parameter is the first parameter minus two, and positivity of the argument keeps every power in a denominator nonzero.",
+      "nonvacuity": "At truncation order two the finite sum is defined on the entire positive half-line, including at argument one.",
+      "quantifiers": "The truncation index is natural, the source argument is positive real and the first parameter is real.",
+      "scope_and_credit": "Conjecture 7.1 gives the general finite remainder, and equations 4.8 through 4.10 give the earlier concrete truncations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order two is included. The manuscript explains why order one fails and identifies the known order-zero empty truncation.",
+      "clause": "truncation-and-sign",
+      "conclusion": "The proposition affirms complete monotonicity of the signed remainder, with a sign on the entire remainder that alternates with truncation order.",
+      "definitions": "The function uses the parity of the truncation index as a multiplier and evaluates the first parameter of the finite remainder at negative one.",
+      "dependencies": "The goal uses the matched finite remainder and the complete monotonicity predicate with no additional premise on the function.",
+      "hypotheses": "The admitted index range begins at two and the remainder’s specialization then fixes the second parameter at negative three.",
+      "nonvacuity": "The bound admits order two as well as every larger natural order, including the previously untreated order five.",
+      "quantifiers": "The assertion covers every natural truncation order from two onward and every positive real argument through the monotonicity predicate.",
+      "scope_and_credit": "The phrase inspired by Theorem 4.2 ties the original extension to orders two through four. The lower bound is a documented contextual qualification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point zero is outside the open half-line, so no smoothness at that endpoint is required by the target.",
+      "clause": "smoothness",
+      "conclusion": "The first conjunct of the formal predicate is precisely the infinitely differentiable part of the manuscript statement.",
+      "definitions": "The infinite order of ContDiffOn over the real numbers expresses smoothness of all finite derivative orders.",
+      "dependencies": "This conjunct uses Mathlib’s ContDiffOn with the smooth order and the open upper interval above zero.",
+      "hypotheses": "The domain is open and contains each strictly positive argument, so the smoothness is local around every point under consideration.",
+      "nonvacuity": "Every positive point belongs to the smoothness domain, in particular the real argument one.",
+      "quantifiers": "Smoothness is required on the whole open positive half-line, independently for every permitted truncation order.",
+      "scope_and_credit": "The smoothness condition follows the paper’s introduction and standard complete monotonicity on the positive half-line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Derivative order zero gives nonnegativity of the function itself, and at no order does the condition include the endpoint zero.",
+      "clause": "signed-derivatives",
+      "conclusion": "The inequality puts zero on the lower side and asserts the weak nonnegativity of every signed derivative.",
+      "definitions": "The ordinary iterated derivative is multiplied by the parity sign of its own order, independently of the truncation sign.",
+      "dependencies": "The definition uses ordinary iterated derivatives on an open real interval and natural-number powers of negative one.",
+      "hypotheses": "Smoothness on the positive domain is the preceding conjunct of the same complete monotonicity predicate.",
+      "nonvacuity": "For each permitted truncation the derivative condition applies, for example, at order zero and the argument one.",
+      "quantifiers": "Every natural derivative order, including zero, and every strictly positive real argument are universally quantified.",
+      "scope_and_credit": "The all-orders sign convention is the one in the standard Bernstein characterization invoked by Xu and Yang on page two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f91a2c2d3a95580b783f8c461fa21384f08b2ffea46294735d56fc9a8480b68",
+  "repository": "lean4human/L4H-20261210-235604-95E1-XuYangMillsRatioRemainderCompleteMonotonicity",
+  "reviewer_operation": "site-review-1tEl1c5dlCPv4RKiJqE8KeSSmvUoyoPYlvBJSiqgOlo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript includes every definition, the parameter specialization, the parity sign and both parts of complete monotonicity in the qualified reading of Xu and Yang’s Conjecture 7.1. The journal text omits the index lower bound. Its introduction to the conjecture invokes Theorem 4.2, whose truncations start at two and whose first case, together with the two zero coefficients, rules out the signed order-one case. The scope note records this qualification and the already known empty truncation explicitly.",
+  "source_digest": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061",
+  "target_id": "proposition"
+}

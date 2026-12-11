@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the Gaussian Mills ratio be\n\n$$R(x)=e^{x^2/2}\\int_x^\\infty e^{-t^2/2}\\,dt,\\qquad x\\ge 0.$$",
+      "id": "gaussian-mills-ratio",
+      "lean_fragment": "noncomputable def xuYangMillsRatio (x : ℝ) : ℝ :=\n  exp (x ^ 2 / 2) * ∫ t in Ioi x, exp (-t ^ 2 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a,b\\in\\mathbb R$, set\n\n$$Y_{a,b}(x)=(x^2+a)R(x)^2+bxR(x).$$",
+      "id": "quadratic-expression",
+      "lean_fragment": "noncomputable def xuYangY (a b x : ℝ) : ℝ :=\n  (x ^ 2 + a) * xuYangMillsRatio x ^ 2 + b * x * xuYangMillsRatio x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, define the coefficients of equation (3.7), with $\\Gamma$ denoting the Euler gamma function, by\n\n$$u_k(a,b)=(b+1)\\frac{2^k\\Gamma(k+1/2)}{\\Gamma(1/2)}+(k-a)(k-1)!\\sum_{j=0}^{k-1}\\frac{2^j\\Gamma(j+1/2)}{\\Gamma(1/2)j!}.$$",
+      "id": "gamma-coefficients",
+      "lean_fragment": "noncomputable def xuYangU (k : ℕ) (a b : ℝ) : ℝ :=\n  (b + 1) * 2 ^ k * Gamma (k + 1 / 2) / Gamma (1 / 2) +\n    (k - a) * (k - 1).factorial *\n      ∑ j ∈ Finset.range k, 2 ^ j * Gamma (j + 1 / 2) / (Gamma (1 / 2) * j.factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$ and $x>0$, define the finite asymptotic remainder with $b=a-2$ by\n\n$$D_n(x,a)=Y_{a,a-2}(x)-\\left(a-1+\\sum_{k=1}^n\\frac{(-1)^k u_k(a,a-2)}{x^{2k}}\\right).$$",
+      "id": "finite-remainder",
+      "lean_fragment": "noncomputable def xuYangD (n : ℕ) (x a : ℝ) : ℝ :=\n  xuYangY a (a - 2) x -\n    (a - 1 + ∑ k ∈ Finset.Icc 1 n, (-1 : ℝ) ^ k * xuYangU k a (a - 2) / x ^ (2 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$, the function\n\n$$f_n(x)=(-1)^n D_n(x,-1)$$\n\nis completely monotone on $(0,\\infty)$.",
+      "id": "truncation-and-sign",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    xuYangCompletelyMonotoneOn (fun x => (-1 : ℝ) ^ n * xuYangD n x (-1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, it is infinitely differentiable there and satisfies",
+      "id": "smoothness",
+      "lean_fragment": "ContDiffOn ℝ ∞ f (Ioi 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(-1)^m f_n^{(m)}(x)\\ge 0\\qquad( m\\in\\mathbb N_0,\\; x>0).$$",
+      "id": "signed-derivatives",
+      "lean_fragment": "∀ m : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ m * iteratedDeriv m f x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for infinite differentiability and the prescribed alternating derivative signs for every truncation order from two onward, including the remainder itself as the derivative of order zero.",
+      "credit": "Hui-Zuo Xu and Zhen-Hang Yang posed Conjecture 7.1 and proved the signed cases of orders two, three and four. The fixed Trureturing declaration proves the qualified range in full.",
+      "motivation": "Xu and Yang sought to control every derivative of the signed asymptotic remainders arising from a quadratic expression in the Gaussian Mills ratio on the positive half-line.",
+      "statement": "Let the Gaussian Mills ratio be\n\n$$R(x)=e^{x^2/2}\\int_x^\\infty e^{-t^2/2}\\,dt,\\qquad x\\ge 0.$$\n\nFor $a,b\\in\\mathbb R$, set\n\n$$Y_{a,b}(x)=(x^2+a)R(x)^2+bxR(x).$$\n\nFor every positive integer $k$, define the coefficients of equation (3.7), with $\\Gamma$ denoting the Euler gamma function, by\n\n$$u_k(a,b)=(b+1)\\frac{2^k\\Gamma(k+1/2)}{\\Gamma(1/2)}+(k-a)(k-1)!\\sum_{j=0}^{k-1}\\frac{2^j\\Gamma(j+1/2)}{\\Gamma(1/2)j!}.$$\n\nFor a positive integer $n$ and $x>0$, define the finite asymptotic remainder with $b=a-2$ by\n\n$$D_n(x,a)=Y_{a,a-2}(x)-\\left(a-1+\\sum_{k=1}^n\\frac{(-1)^k u_k(a,a-2)}{x^{2k}}\\right).$$\n\nProve that for every integer $n\\ge 2$, the function\n\n$$f_n(x)=(-1)^n D_n(x,-1)$$\n\nis completely monotone on $(0,\\infty)$. That is, it is infinitely differentiable there and satisfies\n\n$$(-1)^m f_n^{(m)}(x)\\ge 0\\qquad( m\\in\\mathbb N_0,\\; x>0).$$",
+      "title": "Complete monotonicity of the Xu–Yang Mills ratio remainders"
+    },
+    "zh": {
+      "contribution": "本题从二阶截断起逐阶量化，要求各带符号余项在正半轴上无限次可微，且乘上各导数阶数对应的奇偶符号后均为非负，其中零阶导数就是余项函数本身。",
+      "credit": "Hui-Zuo Xu 和 Zhen-Hang Yang 提出猜想 7.1，并证明了二阶、三阶和四阶的带符号余项情形。Trureturing 的固定声明证明了从二阶起的全部截断阶数。",
+      "motivation": "Hui-Zuo Xu 和 Zhen-Hang Yang研究由高斯米尔斯比的二次表达式得到的带符号渐近余项，希望控制这些余项在正半轴上各阶导数的符号。",
+      "statement": "设高斯米尔斯比为\n\n$$R(x)=e^{x^2/2}\\int_x^\\infty e^{-t^2/2}\\,dt,\\qquad x\\ge 0.$$\n\n对 $a,b\\in\\mathbb R$，定义\n\n$$Y_{a,b}(x)=(x^2+a)R(x)^2+bxR(x).$$\n\n对于每个正整数 $k$，按原文公式（3.7）定义下列系数，其中 $\\Gamma$ 为欧拉伽马函数：\n\n$$u_k(a,b)=(b+1)\\frac{2^k\\Gamma(k+1/2)}{\\Gamma(1/2)}+(k-a)(k-1)!\\sum_{j=0}^{k-1}\\frac{2^j\\Gamma(j+1/2)}{\\Gamma(1/2)j!}.$$\n\n对于正整数 $n$ 及 $x>0$，令 $b=a-2$，定义渐近展开的有限截断余项：\n\n$$D_n(x,a)=Y_{a,a-2}(x)-\\left(a-1+\\sum_{k=1}^n\\frac{(-1)^k u_k(a,a-2)}{x^{2k}}\\right).$$\n\n证明对每个整数 $n\\ge 2$，函数\n\n$$f_n(x)=(-1)^n D_n(x,-1)$$\n\n在 $(0,\\infty)$ 上完全单调，即在该区间上无限次可微，且满足\n\n$$(-1)^m f_n^{(m)}(x)\\ge 0\\qquad( m\\in\\mathbb N_0,\\; x>0).$$",
+      "title": "Xu–Yang 米尔斯比余项的完全单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235604-95E1-XuYangMillsRatioRemainderCompleteMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Order two is included, and order zero of the derivative inequality is included. At the stated parameters the first two coefficients vanish. Theorem 4.2(i) excludes the negatively signed first order and Remark 7.1 supplies the empty truncation.",
+    "correspondence": {
+      "conclusion": "Each signed remainder is smooth and every ordinary derivative, including order zero, is nonnegative after multiplication by its derivative-order parity sign.",
+      "correspondence": "The finite sum has the source endpoints, coefficient substitution, denominator powers and signs. The complete-monotonicity predicate contains both the smoothness and the weak derivative inequalities.",
+      "definitions": "The Gaussian Mills ratio on page two, the quadratic expression in equation 1.8, the gamma coefficients in equation 3.7 and the finite remainder in the conjecture all correspond to the Lean definitions.",
+      "hypotheses": "The argument is a strictly positive real number. The natural truncation order begins at two, and the parameter substitution fixes the two real parameters at negative one and negative three.",
+      "reviewer": "site-review-1tEl1c5dlCPv4RKiJqE8KeSSmvUoyoPYlvBJSiqgOlo",
+      "scope": "The printed conjecture omits an explicit lower index. Equations 4.8 through 4.10 and Theorem 4.2 supply the context for the extension beginning at two. The first order fails and the empty truncation is already covered in Remark 7.1.",
+      "source_statement": "Conjecture 7.1 on page 27 proposes complete monotonicity of the signed remainder at the first parameter equal to negative one, following Theorem 4.2."
+    },
+    "dependencies": "The statement imports Mathlib. It uses its real exponential and gamma functions, Lebesgue integration, finite sums, smoothness and ordinary iterated derivatives. The prior Trureturing result is cited separately.",
+    "domains": "The auxiliary Mills ratio extends to all real inputs. Its source definition includes zero, whereas all remainder obligations concern strictly positive inputs. The coefficient and derivative indices are natural numbers.",
+    "nonvacuity": "There are admissible arguments and orders, including the real input one, the truncation order two and the derivative order zero. The theorem also reaches order five and all later orders.",
+    "preparer": "site-publication-eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
+    "reviewer": "site-review-1tEl1c5dlCPv4RKiJqE8KeSSmvUoyoPYlvBJSiqgOlo",
+    "source_sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061",
+    "target_digest": "e1eed3b69854ebaaeb453a90a176bda5437de8551243dcb2d56e818ca854bf5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hui-Zuo Xu",
+      "Zhen-Hang Yang"
+    ],
+    "locator": "Hui-Zuo Xu and Zhen-Hang Yang, Higher order monotonicity involving the Mills ratio with applications, Journal of Inequalities and Applications, 2026:98. DOI 10.1186/s13660-026-03505-9. Conjecture 7.1, Section 7, p. 27. Mills ratio on p. 2, equation (1.8) on p. 3, equation (3.7) on p. 6, and Theorem 4.2 on p. 14.",
+    "path": "README.md",
+    "prior_credit": "Xu and Yang proposed Conjecture 7.1 and established truncation orders two, three and four in Theorem 4.2. The qualifying lower bound of two follows from their coefficient identities and Theorem 4.2. The pinned Trureturing proof treats every truncation order from two onward.",
+    "revision": "eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
+    "sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061"
+  },
+  "source_digest": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061",
+  "sources": {
+    "README.md": {
+      "sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Real MeasureTheory Filter\nopen scoped Topology ContDiff Interval BigOperators\n\ndef xuYangCompletelyMonotoneOn (f : ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ∞ f (Ioi 0) ∧\n    ∀ m : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ m * iteratedDeriv m f x\n\nnoncomputable def xuYangMillsRatio (x : ℝ) : ℝ :=\n  exp (x ^ 2 / 2) * ∫ t in Ioi x, exp (-t ^ 2 / 2)\n\nnoncomputable def xuYangY (a b x : ℝ) : ℝ :=\n  (x ^ 2 + a) * xuYangMillsRatio x ^ 2 + b * x * xuYangMillsRatio x\n\nnoncomputable def xuYangU (k : ℕ) (a b : ℝ) : ℝ :=\n  (b + 1) * 2 ^ k * Gamma (k + 1 / 2) / Gamma (1 / 2) +\n    (k - a) * (k - 1).factorial *\n      ∑ j ∈ Finset.range k, 2 ^ j * Gamma (j + 1 / 2) / (Gamma (1 / 2) * j.factorial)\n\nnoncomputable def xuYangD (n : ℕ) (x a : ℝ) : ℝ :=\n  xuYangY a (a - 2) x -\n    (a - 1 + ∑ k ∈ Finset.Icc 1 n, (-1 : ℝ) ^ k * xuYangU k a (a - 2) / x ^ (2 * k))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    xuYangCompletelyMonotoneOn (fun x => (-1 : ℝ) ^ n * xuYangD n x (-1))\n",
+    "state": "preparing",
+    "target_digest": "e1eed3b69854ebaaeb453a90a176bda5437de8551243dcb2d56e818ca854bf5c"
+  },
+  "target_id": "proposition"
+}

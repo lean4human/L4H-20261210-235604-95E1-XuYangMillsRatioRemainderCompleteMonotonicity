@@ -24,6 +24,30 @@
           "value": "该猜想将高斯米尔斯比三个固定阶渐近余项的完全单调性推广到从二阶起的任意截断阶数，控制正半轴上所有阶导数的符号。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included, and order zero of the derivative inequality is included. At the stated parameters the first two coefficients vanish. Theorem 4.2(i) excludes the negatively signed first order and Remark 7.1 supplies the empty truncation.",
+        "correspondence": {
+          "conclusion": "Each signed remainder is smooth and every ordinary derivative, including order zero, is nonnegative after multiplication by its derivative-order parity sign.",
+          "correspondence": "The finite sum has the source endpoints, coefficient substitution, denominator powers and signs. The complete-monotonicity predicate contains both the smoothness and the weak derivative inequalities.",
+          "definitions": "The Gaussian Mills ratio on page two, the quadratic expression in equation 1.8, the gamma coefficients in equation 3.7 and the finite remainder in the conjecture all correspond to the Lean definitions.",
+          "hypotheses": "The argument is a strictly positive real number. The natural truncation order begins at two, and the parameter substitution fixes the two real parameters at negative one and negative three.",
+          "reviewer": "site-review-1tEl1c5dlCPv4RKiJqE8KeSSmvUoyoPYlvBJSiqgOlo",
+          "scope": "The printed conjecture omits an explicit lower index. Equations 4.8 through 4.10 and Theorem 4.2 supply the context for the extension beginning at two. The first order fails and the empty truncation is already covered in Remark 7.1.",
+          "source_statement": "Conjecture 7.1 on page 27 proposes complete monotonicity of the signed remainder at the first parameter equal to negative one, following Theorem 4.2."
+        },
+        "dependencies": "The statement imports Mathlib. It uses its real exponential and gamma functions, Lebesgue integration, finite sums, smoothness and ordinary iterated derivatives. The prior Trureturing result is cited separately.",
+        "domains": "The auxiliary Mills ratio extends to all real inputs. Its source definition includes zero, whereas all remainder obligations concern strictly positive inputs. The coefficient and derivative indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "f369947da158526783cc38cb29d0066dcdc4d7fded703211de07aa204a37bb82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f91a2c2d3a95580b783f8c461fa21384f08b2ffea46294735d56fc9a8480b68"
+        },
+        "nonvacuity": "There are admissible arguments and orders, including the real input one, the truncation order two and the derivative order zero. The theorem also reaches order five and all later orders.",
+        "preparer": "site-publication-eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
+        "reviewer": "site-review-1tEl1c5dlCPv4RKiJqE8KeSSmvUoyoPYlvBJSiqgOlo",
+        "source_sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061",
+        "target_digest": "e1eed3b69854ebaaeb453a90a176bda5437de8551243dcb2d56e818ca854bf5c"
+      },
       "source": {
         "authors": [
           "Hui-Zuo Xu",
@@ -35,7 +59,7 @@
         "revision": "eaf7ba05dcca787ee15fc29e67232f400f6dbeaf",
         "sha256": "f149e22fcbdbfb43218de76bfae3095512858d2b0c347e0a3ce4baa65de80061"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1eed3b69854ebaaeb453a90a176bda5437de8551243dcb2d56e818ca854bf5c"
     }
   }
